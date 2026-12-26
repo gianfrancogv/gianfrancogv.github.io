@@ -1,0 +1,25 @@
+---
+import { copy, home, LOCALES, type Locale } from '../lib/copy';
+import { cvPath } from '../lib/resume';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy[locale];
+---
+<nav class="top-nav">
+  <button class="tongue" type="button" popovertarget="languages" aria-label={`${locale.toUpperCase()}, ${t.changeLanguage}`}>
+    <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.25" /><ellipse cx="9" cy="9" rx="3.2" ry="7.25" /><path d="M1.75 9h14.5" /></svg>
+    {locale.toUpperCase()}
+  </button>
+  <ul id="languages" class="languages-menu" popover>
+    {LOCALES.map((other) => <li><a href={home(other)} hreflang={other} lang={other} aria-current={other === locale ? 'page' : undefined}>{copy[other].language}</a></li>)}
+  </ul>
+  <a class="wide" href="#experience">{t.nav.experience}</a>
+  <a class="wide" href="#skills">{t.nav.skills}</a>
+  <a class="wide" href="#education">{t.nav.education}</a>
+  <a class="cv" href={cvPath(locale)} download>{t.downloadCv}</a>
+</nav>
+<script>
+  // Otherwise the back button can restore the page with the menu open.
+  addEventListener('pagehide', () => document.querySelector<HTMLElement>('#languages')?.hidePopover());
+</script>

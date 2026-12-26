@@ -1,0 +1,26 @@
+---
+import '../../styles/xray.css';
+import Details from '../../components/Details.astro';
+import TopNav from '../../components/TopNav.astro';
+import XrayVue from '../../components/XrayVue.vue';
+import Page from '../../layouts/Page.astro';
+import { copy, LOCALES, type Locale } from '../../lib/copy';
+import { EMAIL } from '../../lib/resume';
+
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale: locale === 'en' ? undefined : locale } }));
+const locale = (Astro.params.locale ?? 'en') as Locale;
+const t = copy[locale];
+---
+<Page locale={locale} font="special-gothic" theme="#2c3b3a">
+  <noscript slot="head"><style is:inline>.stage { background: url('/xray/plate.webp') center top / auto 100% no-repeat; }</style></noscript>
+  <header class="film">
+    <TopNav locale={locale} />
+    <h1>{t.name[0]}{' '}<br />{t.name[1]}</h1>
+    <div class="who">
+      <p>{t.role}</p>
+      <a href={`mailto:${EMAIL}`}>{t.write}</a>
+    </div>
+    <XrayVue client:load locale={locale} />
+  </header>
+  <Details locale={locale} />
+</Page>

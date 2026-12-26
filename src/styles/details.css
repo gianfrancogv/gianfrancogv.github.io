@@ -1,0 +1,46 @@
+.details, .close { padding-inline: max(var(--pad), (100vw - 1680px) / 2); }
+.details { display: grid; gap: clamp(4.5rem, 9vw, 8rem); padding-block: clamp(4rem, 9vw, 7.5rem); background: var(--page); }
+.details section { display: grid; gap: 1.75rem 3rem; scroll-margin-top: 2rem; }
+.details h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1; letter-spacing: -0.035em; font-weight: var(--heavy, 600); color: var(--accent); }
+.details h3 { font-size: 1.625rem; line-height: 1.15; letter-spacing: -0.02em; font-weight: var(--heavy, 600); }
+.quiet { color: var(--ink-quiet); }
+
+.jobs { display: grid; gap: clamp(2.75rem, 5vw, 4.5rem); }
+.jobs > li { display: grid; gap: 1.25rem 3rem; }
+.jobs header { display: grid; gap: 0.35rem; align-content: start; }
+.jobs ul { display: grid; align-content: start; gap: 0.8rem; max-width: 64ch; }
+.facts { display: grid; gap: 1.5rem 3rem; }
+.facts dt { font-weight: var(--heavy, 600); }
+.studies { display: grid; gap: 2.5rem 3rem; }
+.schools { display: grid; gap: 1.5rem; align-content: start; }
+.schools li { display: grid; gap: 0.3rem; }
+.languages { display: grid; gap: 0.4rem; max-width: 22rem; margin-top: 0.6rem; }
+.languages div { display: flex; justify-content: space-between; gap: 1rem; }
+.languages dd { margin: 0; color: var(--ink-quiet); }
+.aside { max-width: 70ch; font-size: 1rem; color: var(--ink-quiet); }
+.aside + .aside { margin-top: -1.75rem; }
+.aside b { font-weight: var(--heavy, 600); }
+.facts dd { margin: 0; color: var(--ink-quiet); max-width: 52ch; text-wrap: pretty; }
+
+.close { display: grid; gap: 1.1rem; padding-block: clamp(4rem, 9vw, 7rem); color: var(--close-ink); background: var(--close); }
+.close h2 { font-size: clamp(2.5rem, 6.4vw, 5.5rem); line-height: 0.95; letter-spacing: -0.04em; font-weight: var(--heavy, 600); }
+.close p { text-wrap: balance; }
+.whole { white-space: nowrap; }
+.close ul { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1rem; }
+.close li:first-child { margin-bottom: 0.5rem; }
+.close a { font-weight: 600; font-size: 1.25rem; display: inline-flex; align-items: center; min-height: 3rem; }
+.close .main { padding-inline: 1.5rem; border-radius: var(--radius); color: var(--main-ink); background: var(--main); text-decoration: none; }
+
+@media (min-width: 40em) {
+  .close ul { display: flex; align-items: center; gap: 1.75rem; }
+  .close li:first-child { margin-bottom: 0; }
+}
+@media (min-width: 800px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  .studies { grid-template-columns: 2fr 1fr; }
+  .aside { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .details section { grid-template-columns: minmax(14rem, 1fr) 3fr; align-items: baseline; }
+  .jobs > li { grid-template-columns: var(--split); align-items: baseline; }
+}

@@ -1,0 +1,60 @@
+---
+import '../styles/details.css';
+import { copy, type Locale } from '../lib/copy';
+import { cvPath, EMAIL, LINKEDIN, resume } from '../lib/resume';
+import { bind } from '../lib/text';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy[locale];
+const r = resume[locale];
+const [before, after] = r.close.split('front-end');
+---
+<main class="details">
+  <section id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">{t.nav.experience}</h2>
+    <ol class="jobs">
+      {r.jobs.map((job) => (
+        <li>
+          <header>
+            <h3>{job.url ? <a href={job.url}>{job.company}</a> : job.company}</h3>
+            <p>{job.role}</p>
+            <p class="quiet">{job.dates}{job.place && <><br />{job.place}</>}</p>
+          </header>
+          <ul>{job.points.map((point) => <li>{bind(point)}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">{t.nav.skills}</h2>
+    <dl class="facts">
+      {r.skills.map(([name, list]) => <div><dt>{name}</dt><dd>{list.split(', ').map((item, i) => <>{i > 0 && ', '}<span class="whole">{item}</span></>)}</dd></div>)}
+    </dl>
+  </section>
+  <section id="education" aria-labelledby="education-title">
+    <h2 id="education-title">{r.educationTitle}</h2>
+    <div class="studies">
+      <ul class="schools">
+        {r.education.map(([name, school, note]) => <li><h3>{name}</h3><p>{school}</p>{note && <p class="quiet">{note}</p>}</li>)}
+      </ul>
+      <div>
+        <h3>{r.languagesTitle}</h3>
+        <dl class="languages">
+          {r.languages.map(([name, level]) => <div><dt>{name}</dt><dd>{level}</dd></div>)}
+        </dl>
+      </div>
+      <p class="aside"><b>{r.coursesTitle}.</b> {r.courses.map(([name, where], i) => <>{i > 0 && ', '}{bind(name)} <span class="whole">({where})</span></>)}.</p>
+      <p class="aside">{bind(r.personal)}</p>
+    </div>
+  </section>
+</main>
+<footer class="close">
+  <h2>{before}<span class="whole">front-end</span>{after}</h2>
+  <p>{bind(t.place)}</p>
+  <ul>
+    <li><a class="main" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+    <li><a href={LINKEDIN}>LinkedIn</a></li>
+    <li><a href={cvPath(locale)} download>{t.downloadCv}</a></li>
+  </ul>
+</footer>
