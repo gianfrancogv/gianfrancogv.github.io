@@ -2,7 +2,7 @@
 import '../styles/details.css';
 import { copy, type Locale } from '../lib/copy';
 import { cvPath, EMAIL, LINKEDIN, resume } from '../lib/resume';
-import { bind } from '../lib/text';
+import { bind, keepEnd } from '../lib/text';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -21,7 +21,7 @@ const [before, after] = r.close.split('front-end');
             <p>{job.role}</p>
             <p class="quiet">{job.dates}{job.place && <><br />{job.place}</>}</p>
           </header>
-          <ul>{job.points.map((point) => <li>{bind(point)}</li>)}</ul>
+          <ul>{job.points.map((point) => <li>{keepEnd(bind(point))}</li>)}</ul>
         </li>
       ))}
     </ol>
