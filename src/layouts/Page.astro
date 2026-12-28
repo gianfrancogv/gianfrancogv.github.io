@@ -5,7 +5,6 @@ import { copy, home, LOCALES, type Locale } from '../lib/copy';
 interface Props { locale: Locale; font: string; theme: string }
 const { locale, font, theme } = Astro.props;
 const t = copy[locale];
-// These tags need absolute addresses, so they only appear when astro.config.mjs knows the site's own.
 const at = (path: string) => new URL(path, Astro.site).href;
 ---
 <!doctype html>
@@ -18,19 +17,15 @@ const at = (path: string) => new URL(path, Astro.site).href;
     <meta name="theme-color" content={theme} />
     <link rel="preload" href={`/fonts/${font}-latin.woff2`} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {Astro.site && (
-      <>
-        <link rel="canonical" href={at(Astro.url.pathname)} />
-        {LOCALES.map((other) => <link rel="alternate" hreflang={other} href={at(home(other))} />)}
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={t.title} />
-        <meta property="og:description" content={t.description} />
-        <meta property="og:url" content={at(Astro.url.pathname)} />
-        <meta property="og:locale" content={t.region} />
-        <meta property="og:image" content={at(`/og/${locale}.jpg`)} />
-        <meta name="twitter:card" content="summary_large_image" />
-      </>
-    )}
+    <link rel="canonical" href={at(Astro.url.pathname)} />
+    {LOCALES.map((other) => <link rel="alternate" hreflang={other} href={at(home(other))} />)}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={at(Astro.url.pathname)} />
+    <meta property="og:locale" content={t.region} />
+    <meta property="og:image" content={at(`/og/${locale}.jpg`)} />
+    <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>
   <body>
